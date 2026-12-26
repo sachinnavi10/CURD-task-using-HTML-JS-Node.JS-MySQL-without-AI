@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display & Dialog Practice</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 600px; }
+    button { margin: 5px 5px 5px 0; padding: 8px 12px; cursor: pointer; }
+    #output-box { margin-top: 15px; padding: 12px; border: 2px dashed #555; background: #f9f9f9; min-height: 24px; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Output & Dialog Playground</h2>
+  <p>Click each button to see how JavaScript displays data or asks for input:</p>
+
+  <!-- Buttons to trigger each method -->
+  <button onclick="useTextContent()">1. textContent</button>
+  <button onclick="useInnerHTML()">2. innerHTML</button>
+  <button onclick="useConsoleLog()">3. console.log()</button>
+  <button onclick="useAlert()">4. alert()</button>
+  <button onclick="useConfirm()">5. confirm()</button>
+  <button onclick="usePrompt()">6. prompt()</button>
+  <button onclick="useDocumentWrite()">7. document.write() (Warning)</button>
+
+  <!-- Area where DOM updates will appear -->
+  <div id="output-box">Output will appear here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output-box");
+
+    // 1. textContent: Inserts plain text safely (ignores HTML tags)
+    function useTextContent() {
+      outputBox.textContent = "Hello! <b>This bold tag is treated as plain text.</b>";
+    }
+
+    // 2. innerHTML: Parses and renders HTML tags inside the element
+    function useInnerHTML() {
+      outputBox.innerHTML = "Hello! <b>This text is actually bold!</b>";
+    }
+
+    // 3. console.log(): Prints to Developer Tools (Press F12 -> Console tab)
+    function useConsoleLog() {
+      const sampleData = { status: "Success", code: 200 };
+      console.log("Message logged to console:", sampleData);
+      outputBox.textContent = "Check your browser console (Press F12) to see the log!";
+    }
+
+    // 4. alert(): Shows a simple notification pop-up
+    function useAlert() {
+      alert("This is a standard alert box!");
+    }
+
+    // 5. confirm(): Returns true (OK) or false (Cancel)
+    function useConfirm() {
+      const userChoice = confirm("Do you want to proceed with this action?");
+      if (userChoice) {
+        outputBox.textContent = "confirm() returned: true (You clicked OK)";
+      } else {
+        outputBox.textContent = "confirm() returned: false (You clicked Cancel)";
+      }
+    }
+
+    // 6. prompt(): Returns entered string (OK) or null (Cancel)
+    function usePrompt() {
+      const userName = prompt("What is your name?", "Student");
+      if (userName !== null && userName.trim() !== "") {
+        outputBox.textContent = "Hello, " + userName + "! (prompt returned a string)";
+      } else {
+        outputBox.textContent = "Prompt was cancelled or left empty.";
+      }
+    }
+
+    // 7. document.write(): Overwrites the entire page if run after page load
+    function useDocumentWrite() {
+      document.write("<h3>Page Overwritten!</h3><p>Refresh the browser (F5) to bring the buttons back.</p>");
+    }
+  </script>
+
+</body>
+</html>
