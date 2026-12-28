@@ -7,7 +7,7 @@ app.use(cors());
 app.use(express.json());
 
 const db = mySql.createConnection({
-    post: "localhost",
+    host: "localhost",
     user: "root",
     password: "",
     database: "crud task"
@@ -20,9 +20,9 @@ db.connect((error) => {
 });
 
 app.post("/register", (request, response) => {
-    // console.log("User Data - NodeJS", request.body)
+    console.log("User Data - NodeJS", request.body)
     const {firstName, lastName, emailId, password} = request.body;
-// console.log("User Data - Individual", firstName)
+    console.log("User Data - Individual", firstName)
     const insSql = "INSERT INTO users (firstName, lastName, emailId, password) VALUES(?,?,?,?)";
 
     db.query(insSql, [firstName, lastName, emailId, password], (error, result) => {
