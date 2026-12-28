@@ -1,14 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <script src="script.js"></script>
-    <title>CURD task using HTML JS Node.JS MySQL without AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A friendly CRUD user registration application">
+  <title>User CRUD App</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <form method="post" id="regId" onsubmit="return validateForm()">
-        <input type="text" name="firstName" id="firstName" placeholder="firstName"/><br><br>
-        <input type="text" name="lastName" id="lastName" placeholder="lastName"/><br><br>
-        <input type="email" name="emailId" id="emailId" placeholder="you@example.com"/><br><br>
-        <input type="password" name="password" id="password" placeholder="password"/><br><br>
-        <input type="submit"/>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">HTML · JavaScript · Node.js · MySQL</p>
+        <h1>User management</h1>
+        <p>Create, view, update, and delete registered users from one smooth interface.</p>
+      </div>
+      <span class="status-pill" id="serverStatus"><span></span> Checking server</span>
+    </header>
 
+    <nav class="tabs" aria-label="Application navigation">
+      <button class="tab active" data-view="registerView" type="button">Register</button>
+      <button class="tab" data-view="usersView" type="button">Users</button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section class="panel active" id="registerView">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Create</p>
+          <h2>Register a user</h2>
+        </div>
+        <button class="text-button" id="clearForm" type="button">Clear form</button>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <div class="field-grid">
+          <label>
+            <span>First name</span>
+            <input id="firstName" name="firstName" type="text" maxlength="50" autocomplete="given-name" required>
+            <small class="field-error" data-error-for="firstName"></small>
+          </label>
+          <label>
+            <span>Last name</span>
+            <input id="lastName" name="lastName" type="text" maxlength="50" autocomplete="family-name" required>
+            <small class="field-error" data-error-for="lastName"></small>
+          </label>
+          <label class="full">
+            <span>Email ID</span>
+            <input id="emailId" name="emailId" type="email" maxlength="254" autocomplete="email" required>
+            <small class="field-error" data-error-for="emailId"></small>
+          </label>
+          <label class="full">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+              <button id="togglePassword" type="button" aria-label="Show password">Show</button>
+            </div>
+            <small>8-72 characters with uppercase, lowercase, and a number.</small>
+            <small class="field-error" data-error-for="password"></small>
+          </label>
+        </div>
+        <button class="primary" type="submit">Register user</button>
+      </form>
+    </section>
+
+    <section class="panel" id="usersView">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Read · Update · Delete</p>
+          <h2>Registered users</h2>
+        </div>
+        <button class="secondary" id="refreshUsers" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="5" class="empty">Loading users...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog" novalidate>
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">Update</p>
+          <h2>Edit user</h2>
+        </div>
+        <button class="icon-button" id="closeDialog" type="button" aria-label="Close">×</button>
+      </div>
+      <input id="editId" type="hidden">
+      <div class="field-grid">
+        <label>
+          <span>First name</span>
+          <input id="editFirstName" type="text" maxlength="50" required>
+          <small class="field-error" data-error-for="editFirstName"></small>
+        </label>
+        <label>
+          <span>Last name</span>
+          <input id="editLastName" type="text" maxlength="50" required>
+          <small class="field-error" data-error-for="editLastName"></small>
+        </label>
+        <label class="full">
+          <span>Email ID</span>
+          <input id="editEmailId" type="email" maxlength="254" required>
+          <small class="field-error" data-error-for="editEmailId"></small>
+        </label>
+        <label class="full">
+          <span>New password (optional)</span>
+          <input id="editPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password">
+          <small>Leave blank to keep the current password.</small>
+          <small class="field-error" data-error-for="editPassword"></small>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary" id="cancelEdit" type="button">Cancel</button>
+        <button class="primary" type="submit">Save changes</button>
+      </div>
     </form>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
+</html>
